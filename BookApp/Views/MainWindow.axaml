@@ -1,0 +1,120 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:BookApp.ViewModels"
+        x:Class="BookApp.Views.MainWindow"
+        x:CompileBindings="False"
+        Title="Книжный магазин"
+        Width="900" Height="650">
+    
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0" 
+                   Text="Управление библиотекой" 
+                   FontSize="22" 
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,15"/>
+        
+        <!-- Кнопки управления -->
+        <StackPanel Grid.Row="1" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center"
+                    Spacing="15"
+                    Margin="0,0,0,15">
+            
+            <Button Content="Обновить список" 
+                    Click="OnLoadBooksClick"
+                    Background="DodgerBlue"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Padding="15,8"/>
+            
+            <Button Content="Добавить книгу" 
+                    Click="OnAddBookClick"
+                    Background="ForestGreen"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Padding="15,8"/>
+        </StackPanel>
+        
+        <!-- Форма добавления -->
+        <Border Grid.Row="2" 
+                Background="LightGray" 
+                CornerRadius="8"
+                Padding="15"
+                Margin="0,0,0,15">
+            
+            <Grid ColumnDefinitions="Auto,*,Auto,*,Auto,*,Auto">
+                
+                <TextBlock Text="Название:" Grid.Column="0" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding NewTitle}" Grid.Column="1" Width="150" Margin="5"/>
+                
+                <TextBlock Text="Автор:" Grid.Column="2" VerticalAlignment="Center" Margin="15,0,0,0"/>
+                <TextBox Text="{Binding NewAuthor}" Grid.Column="3" Width="120" Margin="5"/>
+                
+                <TextBlock Text="Год:" Grid.Column="4" VerticalAlignment="Center" Margin="15,0,0,0"/>
+                <TextBox Text="{Binding NewYear}" Grid.Column="5" Width="70" Margin="5"/>
+                
+                <TextBlock Text="Рейтинг:" Grid.Column="6" VerticalAlignment="Center" Margin="15,0,0,0"/>
+                <TextBox Text="{Binding NewRating}" Grid.Column="7" Width="70" Margin="5"/>
+            </Grid>
+        </Border>
+        
+        <!-- Список книг -->
+        <StackPanel Grid.Row="3">
+            <TextBlock Text="Список книг:" FontWeight="Bold" Margin="0,0,0,10"/>
+            
+            <ListBox ItemsSource="{Binding Books}" Height="300">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="Gray" BorderThickness="0,0,0,1" Padding="10">
+                            <Grid ColumnDefinitions="*,Auto,100">
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Title}" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Author}" Foreground="Gray" FontSize="11"/>
+                                    <TextBlock Text="{Binding Year}" Foreground="Gray" FontSize="11"/>
+                                    <TextBlock Text="{Binding Rating}" Foreground="Gold" FontSize="11"/>
+                                </StackPanel>
+                                
+                                <Button Grid.Column="1" 
+                                        Content="Редактировать"
+                                        Tag="{Binding}"
+                                        Click="OnEditBookClick"
+                                        Background="Orange"
+                                        Foreground="White"
+                                        Padding="10,5"
+                                        Margin="5"/>
+                                
+                                <Button Grid.Column="2" 
+                                        Content="Удалить"
+                                        Tag="{Binding}"
+                                        Click="OnDeleteBookClick"
+                                        Background="DarkRed"
+                                        Foreground="White"
+                                        Padding="10,5"
+                                        Margin="5"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+        
+        <TextBlock Grid.Row="4" 
+                   Text="{Binding Status}" 
+                   Foreground="Gray"
+                   FontSize="11"
+                   Margin="0,10,0,0"
+                   HorizontalAlignment="Center"/>
+    </Grid>
+</Window>
